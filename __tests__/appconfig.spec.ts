@@ -53,6 +53,12 @@ describe('app config', () => {
 		expect(assetFileNames({ names: ['other/file.css'] })).toMatch(/^css\/[^/]+\.css/)
 	})
 
+	it('uses URL separators for a CSS asset in a sibling directory', async () => {
+		const config = await createConfig('build', 'development')
+		expect(config.experimental.renderBuiltUrl?.('img/logo.svg', { hostType: 'css', hostId: 'css/main.css', type: 'asset', ssr: false }))
+			.toBe('../img/logo.svg')
+	})
+
 	it('moves image assets to img/', async () => {
 		const resolved = await createConfig('build', 'development')
 

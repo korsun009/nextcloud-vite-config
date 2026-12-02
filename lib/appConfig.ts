@@ -10,7 +10,7 @@ import type { REUSELicensesPluginOptions } from './plugins/REUSELicensesPlugin.j
 
 import replace from '@rollup/plugin-replace'
 import { readFileSync } from 'node:fs'
-import { relative } from 'node:path'
+import { posix } from 'node:path'
 import { cwd } from 'node:process'
 import { mergeConfig } from 'vite'
 import * as vite from 'vite'
@@ -192,7 +192,7 @@ export function createAppConfig(entries: { [entryAlias: string]: string }, optio
 					renderBuiltUrl(filename, { hostType }) {
 						if (hostType === 'css') {
 							// CSS `url()` does not support any dynamic path, so we use relative path to the css files
-							return relative('../css', `../${filename}`)
+							return posix.relative('/css', `/${filename}`)
 						}
 						return {
 							// already contains the "js/" prefix as it is our output file configuration
