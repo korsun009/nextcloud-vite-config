@@ -7,7 +7,7 @@
 import type { Plugin } from 'vite'
 
 import MagicString from 'magic-string'
-import { dirname, relative } from 'node:path'
+import { posix } from 'node:path'
 
 /**
  * Plugin that imports splitted CSS assets used by current entry point
@@ -46,7 +46,7 @@ export const ImportCSSPlugin: () => Plugin = () => {
 				// Inject the referenced style files at the top of the chunk.
 				const ms = new MagicString(chunk.code)
 				for (const cssFileName of importedCss) {
-					let cssFilePath = relative(dirname(chunk.fileName), cssFileName)
+					let cssFilePath = posix.relative(posix.dirname(chunk.fileName), cssFileName)
 					cssFilePath = cssFilePath.startsWith('.') ? cssFilePath : `./${cssFilePath}`
 					if (options.format === 'es') {
 						ms.prepend(`import '${cssFilePath}';\n`)
