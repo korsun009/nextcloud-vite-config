@@ -4,7 +4,7 @@
  */
 
 import { lstatSync } from 'node:fs'
-import { join, resolve, sep } from 'node:path'
+import { join, parse, resolve } from 'node:path'
 
 /**
  * Check if a given path exists and is a directory
@@ -33,7 +33,7 @@ function isFile(filePath: string): boolean {
  * @return Either the full path including the `info.xml` part or `undefined` if no found
  */
 export function findAppinfo(currentPath: string): string | undefined {
-	while (currentPath && currentPath !== sep) {
+	while (currentPath && currentPath !== parse(currentPath).root) {
 		const appinfoPath = join(currentPath, 'appinfo')
 		if (isDirectory(appinfoPath) && isFile(join(appinfoPath, 'info.xml'))) {
 			return join(appinfoPath, 'info.xml')

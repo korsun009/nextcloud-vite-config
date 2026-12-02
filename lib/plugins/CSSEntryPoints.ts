@@ -7,7 +7,7 @@
 import type { OutputOptions, PreRenderedAsset } from 'rolldown'
 import type { Plugin } from 'vite'
 
-import { basename, dirname, extname, join, normalize } from 'path'
+import { posix } from 'node:path'
 
 interface CSSEntryPointsPluginOptions {
 	/**
@@ -103,15 +103,15 @@ export function CSSEntryPointsPlugin(options?: CSSEntryPointsPluginOptions) {
 				}
 
 				const source = [...importedCSS.values()]
-					.map((css) => `@import './${basename(css)}';`)
+					.map((css) => `@import './${posix.basename(css)}';`)
 					.join('\n')
 
 				// Name new CSS entry same as the entry
-				const entryName = basename(chunk.fileName).slice(0, -1 * extname(chunk.fileName).length)
+				const entryName = posix.basename(chunk.fileName).slice(0, -1 * posix.extname(chunk.fileName).length)
 				const cssName = `${entryName}.css`
 
 				// Keep original path
-				const path = dirname(typeof options.assetFileNames === 'string'
+				const path = posix.dirname(typeof options.assetFileNames === 'string'
 					? options.assetFileNames
 					: options.assetFileNames({
 							type: 'asset',
@@ -124,7 +124,7 @@ export function CSSEntryPointsPlugin(options?: CSSEntryPointsPluginOptions) {
 				this.emitFile({
 					type: 'asset',
 					name: `\0${cssName}`,
-					fileName: normalize(join(path, cssName)),
+					fileName: posix.join(path, cssName),
 					source: `/* extracted by css-entry-points-plugin */\n${source}`,
 				})
 			}
